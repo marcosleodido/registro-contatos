@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Registro de Contatos</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#9aa4b2;--white:#e6eef6}
+    *{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
+    body{margin:0;padding:20px;background:linear-gradient(180deg,#071023 0%, #071a2b 100%);color:var(--white)}
+    .container{max-width:980px;margin:0 auto}
+    h1{margin:0 0 12px;font-size:20px}
+    .form{background:rgba(255,255,255,0.03);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    .row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
+    input[type="text"],textarea,input[type="datetime-local"]{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--white)}
+    textarea{min-height:88px;resize:vertical}
+    .actions{display:flex;gap:8px;align-items:center}
+    button{background:var(--accent);border:none;padding:10px 14px;border-radius:8px;color:#042027;font-weight:600;cursor:pointer}
+    button.ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.06)}
+    .list{margin-top:16px}
+    .list-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+    .card{background:var(--card);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
+    .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
+    .card p{margin:6px 0;color:var(--white);font-size:14px}
+    .small{font-size:12px;color:var(--muted)}
+    .box-scroll{max-height:420px;overflow:auto;padding:6px}
+    .toast{position:fixed;right:18px;bottom:18px;background:#062a2f;color:#dff8fb;padding:10px 14px;border-radius:8px;box-shadow:0 6px 24px rgba(2,6,23,0.6);display:none}
+    .btn-delete{background:transparent;color:#ff8b8b;border:1px solid rgba(255,139,139,0.12);padding:6px 8px;border-radius:6px;cursor:pointer;margin-right:6px}
+    .btn-copy{background:transparent;color:#8bff9a;border:1px solid rgba(139,255,154,0.12);padding:6px 8px;border-radius:6px;cursor:pointer}
+    .controls{display:flex;gap:8px}
+    @media (max-width:600px){.row{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Registro de Contatos</h1>
+    <div class="form" role="form" aria-label="Formulário de registro de contatos">
+      <div class="row">
+        <div style="flex:1;min-width:220px;">
+          <label for="datetime">Data/Hora do contato</label>
+          <input id="datetime" type="datetime-local" />
+        </div>
+        <div style="flex:1;min-width:220px;">
+          <label for="pessoa">Pessoa que entrou em contato</label>
+          <input id="pessoa" type="text" placeholder="Nome da pessoa" />
+        </div>
+      </div>
+      <div class="row">
+        <div style="flex:1;">
+          <label for="assunto">Assunto abordado</label>
+          <input id="assunto" type="text" placeholder="Resumo breve do assunto" />
+        </div>
+      </div>
+      <div class="row">
+        <div style="flex:1;">
+          <label for="solucao">Solução apresentada</label>
+          <textarea id="solucao" placeholder="Descreva a solução apresentada"></textarea>
+        </div>
+      </div>
+      <div class="row actions">
+        <div class="controls">
+          <button id="gravar">Gravar</button>
+          <button id="limpar" class="ghost">Limpar campos</button>
+          <button id="exportar" class="ghost">Exportar CSV</button>
+        </div>
+        <div style="margin-left:auto" class="small">Entradas salvas localmente no navegador (localStorage).</div>
+      </div>
+    </div>
+
+    <div class="list">
+      <div class="list-header">
+        <strong>Entradas do dia</strong>
+        <div style="display:flex;gap:8px;align-items:center">
+          <button id="limparTudo" class="ghost">Limpar tudo</button>
+          <span class="small">Total: <span id="total">0</span></span>
+        </div>
+      </div>
+      <div class="box-scroll cards" id="cardsArea" role="list">
+        <!-- cards aparecem aqui -->
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Salvo!</div>
+
+  <script>
+    function toLocalInputValue(d){
+      const pad = n=>String(n).padStart(2,'0');
+      const yyyy = d.getFullYear();
+      const MM = pad(d.getMonth()+1);
+      const dd = pad(d.getDate());
+      const hh = pad(d.getHours());
+      const mm = pad(d.getMinutes());
+      return `${yyyy}-${MM}-${dd}T${hh}:${mm}`;
+    }
+
+    const key = 'registros_contato_v1';
+
+    const el = id => document.getElementById(id);
+    const datetime = el('datetime');
+    const pessoa = el('pessoa');
+    const assunto = el('assunto');
+    const solucao = el('solucao');
+    const gravar = el('gravar');
+    const limpar = el('limpar');
+    const cardsArea = el('cardsArea');
+    const total = el('total');
+    const toast = el('toast');
+    const limparTudo = el('limparTudo');
+    const exportar = el('exportar');
+
+    function showToast(msg='Salvo!'){
+      toast.textContent = msg; toast.style.display='block';
+      setTimeout(()=>toast.style.display='none',1400);
+    }
+
+    function carregar(){
+      const now = new Date();
+      datetime.value = toLocalInputValue(now);
+      const raw = localStorage.getItem(key);
+      let arr = raw ? JSON.parse(raw) : [];
+      return arr;
+    }
+
+    function salvarArray(arr){
+      localStorage.setItem(key, JSON.stringify(arr));
+    }
+
+    function render(){
+      const arr = carregar();
+      cardsArea.innerHTML = '';
+      arr.slice().sort((a,b)=> new Date(b.datetime) - new Date(a.datetime)).forEach((r, idx)=>{
+        const card = document.createElement('div'); card.className='card';
+        card.setAttribute('role','listitem');
+        const meta = document.createElement('div'); meta.className='meta';
+        meta.textContent = new Date(r.datetime).toLocaleString();
+        const nome = document.createElement('p'); nome.innerHTML = `<strong>Pessoa:</strong> ${escapeHtml(r.pessoa)}`;
+        const asunto = document.createElement('p'); asunto.innerHTML = `<strong>Assunto:</strong> ${escapeHtml(r.assunto)}`;
+        const sol = document.createElement('p'); sol.innerHTML = `<strong>Solução:</strong> ${escapeHtml(r.solucao)}`;
+
+        const btnExcluir = document.createElement('button'); btnExcluir.className='btn-delete'; btnExcluir.textContent='Excluir';
+        btnExcluir.addEventListener('click', ()=>{
+          if(confirm('Excluir essa entrada?')){
+            const newArr = arr.filter((_,i)=> i!== idx);
+            salvarArray(newArr);
+            render();
+            showToast('Entrada excluída');
+          }
+        });
+
+        const btnCopiar = document.createElement('button'); btnCopiar.className='btn-copy'; btnCopiar.textContent='Copiar';
+        btnCopiar.addEventListener('click', ()=>{
+          const texto = `Data/Hora: ${new Date(r.datetime).toLocaleString()}\nPessoa: ${r.pessoa}\nAssunto: ${r.assunto}\nSolução: ${r.solucao}`;
+          navigator.clipboard.writeText(texto).then(()=>{
+            showToast('Copiado para área de transferência');
+          });
+        });
+
+        const foot = document.createElement('div'); foot.style.marginTop='8px';
+        foot.appendChild(btnExcluir);
+        foot.appendChild(btnCopiar);
+
+        card.appendChild(meta); card.appendChild(nome); card.appendChild(asunto); card.appendChild(sol);
+        card.appendChild(foot);
+        cardsArea.appendChild(card);
+      });
+      total.textContent = arr.length;
+    }
+
+    function escapeHtml(str){
+      if(!str) return '';
+      return String(str)
+        .replace(/&/g,'&amp;')
+        .replace(/</g,'&lt;')
+        .replace(/>/g,'&gt;')
+        .replace(/\"/g,'&quot;')
+        .replace(/'/g,'&#039;');
+    }
+
+    gravar.addEventListener('click', ()=>{
+      const d = datetime.value;
+      const p = pessoa.value.trim();
+      const a = assunto.value.trim();
+      const s = solucao.value.trim();
+      if(!d || !p){
+        alert('Pelo menos Data/Hora e Pessoa são necessários.'); return;
+      }
+      const arr = carregar();
+      arr.push({datetime:d,pessoa:p,assunto:a,solucao:s});
+      salvarArray(arr);
+      render();
+      showToast('Gravado com sucesso');
+      pessoa.value=''; assunto.value=''; solucao.value='';
+      datetime.value = toLocalInputValue(new Date());
+    });
+
+    limpar.addEventListener('click', ()=>{
+      if(confirm('Limpar os campos do formulário?')){
+        pessoa.value='';assunto.value='';solucao.value='';
+      }
+    });
+
+    limparTudo.addEventListener('click', ()=>{
+      if(confirm('Excluir todas as entradas salvas localmente?')){
+        localStorage.removeItem(key); render(); showToast('Todas as entradas removidas');
+      }
+    });
+
+    exportar.addEventListener('click', ()=>{
+      const arr = carregar();
+      if(!arr.length){ alert('Sem entradas para exportar.'); return; }
+      const header = ['DataHora','Pessoa','Assunto','Solucao'];
+      const csv = [header.join(';')].concat(arr.map(r=>[
+        `\"${r.datetime}\"`, `\"${r.pessoa.replace(/\"/g,'\"\"')}\"`, `\"${r.assunto.replace(/\"/g,'\"\"')}\"`, `\"${r.solucao.replace(/\"/g,'\"\"')}\"`
+      ].join(';'))).join('\n');
+      const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = 'registros_contatos.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    });
+
+    render();
+  </script>
+</body>
+</html>
