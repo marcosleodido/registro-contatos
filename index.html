@@ -96,7 +96,7 @@
       return `${yyyy}-${MM}-${dd}T${hh}:${mm}`;
     }
 
-    const key = 'registros_contato_v1';
+    const key = 'registros_contato_v2';
 
     const el = id => document.getElementById(id);
     const datetime = el('datetime');
@@ -140,6 +140,7 @@
         const asunto = document.createElement('p'); asunto.innerHTML = `<strong>Assunto:</strong> ${escapeHtml(r.assunto)}`;
         const sol = document.createElement('p'); sol.innerHTML = `<strong>Solução:</strong> ${escapeHtml(r.solucao)}`;
 
+        // Botões
         const btnExcluir = document.createElement('button'); btnExcluir.className='btn-delete'; btnExcluir.textContent='Excluir';
         btnExcluir.addEventListener('click', ()=>{
           if(confirm('Excluir essa entrada?')){
@@ -153,14 +154,25 @@
         const btnCopiar = document.createElement('button'); btnCopiar.className='btn-copy'; btnCopiar.textContent='Copiar';
         btnCopiar.addEventListener('click', ()=>{
           const texto = `Data/Hora: ${new Date(r.datetime).toLocaleString()}\nPessoa: ${r.pessoa}\nAssunto: ${r.assunto}\nSolução: ${r.solucao}`;
-          navigator.clipboard.writeText(texto).then(()=>{
-            showToast('Copiado para área de transferência');
-          });
+          navigator.clipboard.writeText(texto).then(()=>{ showToast('Copiado para área de transferência'); });
         });
 
-        const foot = document.createElement('div'); foot.style.marginTop='8px';
+        // Checkbox "Lançado"
+        const launched = document.createElement('input'); launched.type='checkbox';
+        launched.checked = r.lancado || false; launched.id = `lancado_${idx}`;
+        const labelLaunched = document.createElement('label'); labelLaunched.textContent='Lançado';
+        labelLaunched.setAttribute('for', `lancado_${idx}`);
+        launched.addEventListener('change', ()=>{
+          arr[idx].lancado = launched.checked;
+          salvarArray(arr);
+        });
+
+        const foot = document.createElement('div'); 
+        foot.style.marginTop='8px'; foot.style.display='flex'; foot.style.alignItems='center'; foot.style.gap='8px';
         foot.appendChild(btnExcluir);
         foot.appendChild(btnCopiar);
+        foot.appendChild(launched);
+        foot.appendChild(labelLaunched);
 
         card.appendChild(meta); card.appendChild(nome); card.appendChild(asunto); card.appendChild(sol);
         card.appendChild(foot);
@@ -188,7 +200,7 @@
         alert('Pelo menos Data/Hora e Pessoa são necessários.'); return;
       }
       const arr = carregar();
-      arr.push({datetime:d,pessoa:p,assunto:a,solucao:s});
+      arr.push({datetime:d,pessoa:p,assunto:a,solucao:s,lancado:false});
       salvarArray(arr);
       render();
       showToast('Gravado com sucesso');
@@ -211,9 +223,9 @@
     exportar.addEventListener('click', ()=>{
       const arr = carregar();
       if(!arr.length){ alert('Sem entradas para exportar.'); return; }
-      const header = ['DataHora','Pessoa','Assunto','Solucao'];
+      const header = ['DataHora','Pessoa','Assunto','Solucao','Lançado'];
       const csv = [header.join(';')].concat(arr.map(r=>[
-        `\"${r.datetime}\"`, `\"${r.pessoa.replace(/\"/g,'\"\"')}\"`, `\"${r.assunto.replace(/\"/g,'\"\"')}\"`, `\"${r.solucao.replace(/\"/g,'\"\"')}\"`
+        `\"${r.datetime}\"`, `\"${r.pessoa.replace(/\"/g,'\"\"')}\"`, `\"${r.assunto.replace(/\"/g,'\"\"')}\"`, `\"${r.solucao.replace(/\"/g,'\"\"')}\"`, `\"${r.lancado ? 'Sim' : 'Não'}\"`
       ].join(';'))).join('\n');
       const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
       const url = URL.createObjectURL(blob);
