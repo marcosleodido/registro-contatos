@@ -25,7 +25,7 @@ body {
 
 .container {
     width: 100%;
-    max-width: 620px;
+    max-width: 950px;
     background: #1e293b;
     border-radius: 16px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
@@ -103,6 +103,19 @@ body {
     display: block;
 }
 
+/* Grid de Duas Colunas para as Abas */
+.grid-2col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+}
+
+@media (max-width: 768px) {
+    .grid-2col {
+        grid-template-columns: 1fr;
+    }
+}
+
 /* Formulário e Inputs */
 label {
     display: block;
@@ -156,10 +169,57 @@ input::placeholder {
     background: #7dd3fc;
 }
 
+/* Coluna Lateral Informativa */
+.painel-guia {
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.painel-guia h4 {
+    color: #38bdf8;
+    font-size: 15px;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 8px;
+}
+
+.painel-guia p {
+    font-size: 13px;
+    color: #cbd5e1;
+    line-height: 1.6;
+}
+
+.imagem-container {
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #334155;
+    background: #1e293b;
+}
+
+.imagem-container img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-bottom: 1px solid #334155;
+}
+
+.imagem-legenda {
+    padding: 8px;
+    font-size: 11px;
+    color: #94a3b8;
+    background: #0f172a;
+    text-align: center;
+}
+
 /* Área de Resultado */
 .resultado {
     display: none;
-    margin-top: 25px;
+    margin-top: 20px;
     padding: 18px;
     border-radius: 10px;
     background: #0f172a;
@@ -272,60 +332,110 @@ input::placeholder {
 
         <!-- ABA 1: CALCULADORA POR XML -->
         <div class="tab-content active" id="tab-xml">
-            <label>Valor Total dos Produtos (R$)</label>
-            <input class="input-xml" id="produtos" type="text" inputmode="numeric" placeholder="0,00">
+            <div class="grid-2col">
+                
+                <!-- Coluna Esquerda: Formulário de Entrada -->
+                <div class="col-form">
+                    <label>Valor Total dos Produtos (R$)</label>
+                    <input class="input-xml" id="produtos" type="text" inputmode="numeric" placeholder="0,00">
 
-            <label>Valor do IPI (R$)</label>
-            <input class="input-xml" id="ipi" type="text" inputmode="numeric" placeholder="0,00">
+                    <label>Valor do IPI (R$)</label>
+                    <input class="input-xml" id="ipi" type="text" inputmode="numeric" placeholder="0,00">
 
-            <label>Outras Despesas (R$)</label>
-            <input class="input-xml" id="outras" type="text" inputmode="numeric" placeholder="0,00">
+                    <label>Outras Despesas (R$)</label>
+                    <input class="input-xml" id="outras" type="text" inputmode="numeric" placeholder="0,00">
 
-            <label>IVA (%) informado no XML</label>
-            <input class="input-xml" id="iva" type="text" inputmode="numeric" placeholder="0,00">
+                    <label>IVA (%) informado no XML</label>
+                    <input class="input-xml" id="iva" type="text" inputmode="numeric" placeholder="0,00">
 
-            <label>Base de Cálculo do ICMS-ST (R$)</label>
-            <input class="input-xml" id="baseST" type="text" inputmode="numeric" placeholder="0,00">
+                    <label>Base de Cálculo do ICMS-ST (R$)</label>
+                    <input class="input-xml" id="baseST" type="text" inputmode="numeric" placeholder="0,00">
 
-            <button class="btn-calcular" onclick="calcularXML()">Calcular Índice de Redução</button>
+                    <button class="btn-calcular" onclick="calcularXML()">Calcular Índice de Redução</button>
 
-            <div class="resultado" id="res-xml">
-                <h3>Resultado da Apuração</h3>
-                <div class="linha">
-                    <span style="font-size: 13px; color: #94a3b8;">Base de ST sem Redução:</span><br>
-                    <span class="valor-destaque" id="baseOriginal">R$ 0,00</span>
-                </div>
-                <div class="linha" style="margin-top: 12px;">
-                    <span style="font-size: 13px; color: #94a3b8;">Índice de Redução Calculado:</span>
-                    <div class="indice-box">
-                        <div class="indice" id="indice-xml">0,000000</div>
-                        <button class="btn-copiar" onclick="copiarIndice(fatorXML, 'msg-copiado-xml')">📋 Copiar</button>
+                    <div class="resultado" id="res-xml">
+                        <h3>Resultado da Apuração</h3>
+                        <div class="linha">
+                            <span style="font-size: 13px; color: #94a3b8;">Base de ST sem Redução:</span><br>
+                            <span class="valor-destaque" id="baseOriginal">R$ 0,00</span>
+                        </div>
+                        <div class="linha" style="margin-top: 12px;">
+                            <span style="font-size: 13px; color: #94a3b8;">Índice de Redução Calculado:</span>
+                            <div class="indice-box">
+                                <div class="indice" id="indice-xml">0,000000</div>
+                                <button class="btn-copiar" onclick="copiarIndice(fatorXML, 'msg-copiado-xml')">📋 Copiar</button>
+                            </div>
+                            <div class="msg-copiado" id="msg-copiado-xml">✅ Copiado (5 casas decimais com vírgula)!</div>
+                        </div>
                     </div>
-                    <div class="msg-copiado" id="msg-copiado-xml">✅ Copiado (5 casas decimais com vírgula)!</div>
                 </div>
+
+                <!-- Coluna Direita: Descrição e Imagem Explicativa -->
+                <div class="col-guia">
+                    <div class="painel-guia">
+                        <h4>📌 Para que serve esta calculadora?</h4>
+                        <p>
+                            Esta calculadora foi desenvolvida para encontrar o índice de redução na <b>tela comparativa do ADM</b>, onde podemos informar o valor total dos produtos, valor de IPI e outras despesas (se houver), IVA e a base de ST.
+                        </p>
+                        <p>
+                            Com essas informações, fazemos encontrar o índice de redução, onde pode ser adjusted diretamente no <b>NCM do produto</b>.
+                        </p>
+                        
+                        <div class="imagem-container">
+                            <img src="https://img.lightshot.app/7eMYHemJTsqJIsGtMT0LuA.png" alt="Exemplo da Tela Comparativa ADM">
+                            <div class="imagem-legenda">Exemplo da tela comparativa no ADM</div>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
 
         <!-- ABA 2: CALCULADORA POR PERCENTUAL -->
         <div class="tab-content" id="tab-percentual">
-            <label>Percentual de Redução da Base (%)</label>
-            <input class="input-perc" id="perc-valor" type="text" inputmode="numeric" placeholder="Ex.: 54,87">
+            <div class="grid-2col">
+                
+                <!-- Coluna Esquerda: Formulário de Entrada -->
+                <div class="col-form">
+                    <label>Percentual de Redução da Base (%)</label>
+                    <input class="input-perc" id="perc-valor" type="text" inputmode="numeric" placeholder="Ex.: 54,87">
 
-            <button class="btn-calcular" onclick="calcularPercentual()">Calcular Índice</button>
+                    <button class="btn-calcular" onclick="calcularPercentual()">Calcular Índice</button>
 
-            <div class="resultado" id="res-perc">
-                <h3>Índice Gerado</h3>
-                <div class="linha">
-                    <span style="font-size: 13px; color: #94a3b8;">Índice para informar no sistema:</span>
-                    <div class="indice-box">
-                        <div class="indice" id="indice-perc">0,00000</div>
-                        <button class="btn-copiar" onclick="copiarIndice(fatorPerc, 'msg-copiado-perc')">📋 Copiar</button>
+                    <div class="resultado" id="res-perc">
+                        <h3>Índice Gerado</h3>
+                        <div class="linha">
+                            <span style="font-size: 13px; color: #94a3b8;">Índice para informar no sistema:</span>
+                            <div class="indice-box">
+                                <div class="indice" id="indice-perc">0,00000</div>
+                                <button class="btn-copiar" onclick="copiarIndice(fatorPerc, 'msg-copiado-perc')">📋 Copiar</button>
+                            </div>
+                            <div class="msg-copiado" id="msg-copiado-perc">✅ Copiado (5 casas decimais com vírgula)!</div>
+                        </div>
+                        <div class="aviso">
+                            <b>Dica:</b> Este índice corresponde ao fator decimal utilizado para aplicação do benefício fiscal no sistema.
+                        </div>
                     </div>
-                    <div class="msg-copiado" id="msg-copiado-perc">✅ Copiado (5 casas decimais com vírgula)!</div>
                 </div>
-                <div class="aviso">
-                    <b>Dica:</b> Este índice corresponde ao fator decimal utilizado para aplicação do benefício fiscal no sistema.
+
+                <!-- Coluna Direita: Descrição e Imagem Explicativa -->
+                <div class="col-guia">
+                    <div class="painel-guia">
+                        <h4>📌 Como identificar o percentual de redução?</h4>
+                        <p>
+                            Esta opção serve para encontrar o índice de redução a partir do <b>percentual de redução aplicado na nota fiscal</b>.
+                        </p>
+                        <p>
+                            Você pode identificar esse percentual facilmente na <b>tela de visualização do XML no ADM</b> ou diretamente nas tags do XML da nota fiscal.
+                        </p>
+                        
+                        <div class="imagem-container">
+                            <img src="https://img.lightshot.app/axomp_gtRBSLSJ-aF0RhZQ.png" alt="Exemplo do Percentual de Redução no XML/ADM">
+                            <div class="imagem-legenda">Visualização do percentual no XML / ADM</div>
+                        </div>
+                    </div>
                 </div>
+
             </div>
         </div>
 
@@ -339,11 +449,9 @@ input::placeholder {
 
 <script>
 
-// Variáveis Globais de Fator
 let fatorXML = 0;
 let fatorPerc = 0;
 
-// Alternar entre as Abas
 function alternarAba(aba) {
     document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
     document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
@@ -352,7 +460,6 @@ function alternarAba(aba) {
     document.getElementById('tab-' + aba).classList.add('active');
 }
 
-// MÁSCARA AUTOMÁTICA DE VALORES NUMÉRICOS (MOEDA E PERCENTUAL COM 2 DECIMAIS)
 function aplicarMascara(event) {
     let input = event.target;
     let valor = input.value.replace(/\D/g, '');
@@ -369,14 +476,12 @@ function aplicarMascara(event) {
     input.value = valor;
 }
 
-// CONVERSOR DE MÁSCARA "1.234,56" PARA FLOAT "1234.56"
 function desformatarMascara(valor) {
     if (!valor) return 0;
     let numeroStr = valor.replace(/\./g, '').replace(',', '.');
     return parseFloat(numeroStr) || 0;
 }
 
-// CONFIGURAÇÃO DOS INPUTS DA ABA 1 (XML)
 const inputsXML = document.querySelectorAll(".input-xml");
 inputsXML.forEach((input, index) => {
     input.addEventListener("input", aplicarMascara);
@@ -394,7 +499,6 @@ inputsXML.forEach((input, index) => {
     });
 });
 
-// CONFIGURAÇÃO DOS INPUTS DA ABA 2 (PERCENTUAL)
 const inputsPerc = document.querySelectorAll(".input-perc");
 inputsPerc.forEach((input) => {
     input.addEventListener("input", aplicarMascara);
@@ -408,7 +512,6 @@ inputsPerc.forEach((input) => {
     });
 });
 
-// FORMATADORES DE EXIBIÇÃO EM TELA
 function moeda(valor){
     return Number(valor).toLocaleString('pt-BR',{ style:'currency', currency:'BRL' });
 }
@@ -417,7 +520,6 @@ function indiceExibicao(valor){
     return Number(valor).toLocaleString('pt-BR',{ minimumFractionDigits:6, maximumFractionDigits:6 });
 }
 
-// CÁLCULO ABA 1 (XML)
 function calcularXML(){
     let produtos = desformatarMascara(document.getElementById("produtos").value);
     let ipi = desformatarMascara(document.getElementById("ipi").value);
@@ -435,7 +537,6 @@ function calcularXML(){
     document.getElementById("msg-copiado-xml").style.display = "none";
 }
 
-// CÁLCULO ABA 2 (PERCENTUAL)
 function calcularPercentual(){
     let perc = desformatarMascara(document.getElementById("perc-valor").value);
 
@@ -451,12 +552,10 @@ function calcularPercentual(){
     document.getElementById("msg-copiado-perc").style.display = "none";
 }
 
-// FUNÇÃO ÚNICA DE CÓPIA (EXTRAI EXATAMENTE 5 CASAS DECIMAIS SEM ARREDONDAR)
 function copiarIndice(fatorValor, idMensagem){
     let strFator = fatorValor.toFixed(10);
     let partes = strFator.split('.');
     
-    // Pega o número inteiro e extrai os 5 primeiros caracteres após o ponto sem arredondamento
     let valorCopiado = partes[0] + ',' + partes[1].substring(0, 5);
     
     navigator.clipboard.writeText(valorCopiado);
