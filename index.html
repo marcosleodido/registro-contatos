@@ -20,36 +20,37 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    padding: 20px;
+    padding: 30px 20px;
 }
 
+/* Container expandido para 1200px para melhor enquadramento na tela */
 .container {
     width: 100%;
-    max-width: 950px;
+    max-width: 1200px;
     background: #1e293b;
-    border-radius: 16px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border-radius: 18px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
     border: 1px solid #334155;
     overflow: hidden;
 }
 
-/* Header */
+/* Header com letras maiores */
 .header {
     background: linear-gradient(135deg, #0f172a, #1e293b);
-    padding: 25px 25px 15px 25px;
+    padding: 30px 30px 20px 30px;
     text-align: center;
     border-bottom: 1px solid #334155;
 }
 
 .header h1 {
-    font-size: 22px;
+    font-size: 28px;
     color: #38bdf8;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     font-weight: 700;
 }
 
 .header p {
-    font-size: 13px;
+    font-size: 15px;
     color: #94a3b8;
 }
 
@@ -57,26 +58,26 @@ body {
 .tabs-nav {
     display: flex;
     background: #0f172a;
-    padding: 8px;
-    gap: 8px;
+    padding: 10px;
+    gap: 10px;
     border-bottom: 1px solid #334155;
 }
 
 .tab-btn {
     flex: 1;
-    padding: 12px 10px;
+    padding: 14px 12px;
     background: transparent;
     border: none;
     color: #94a3b8;
-    font-size: 14px;
+    font-size: 16px;
     font-weight: 600;
-    border-radius: 8px;
+    border-radius: 10px;
     cursor: pointer;
     transition: all 0.2s ease;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 6px;
+    gap: 8px;
 }
 
 .tab-btn:hover {
@@ -87,12 +88,12 @@ body {
 .tab-btn.active {
     background: #38bdf8;
     color: #0f172a;
-    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+    box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
 }
 
 /* Conteúdo das Abas */
 .content {
-    padding: 25px;
+    padding: 35px;
 }
 
 .tab-content {
@@ -103,25 +104,25 @@ body {
     display: block;
 }
 
-/* Grid de Duas Colunas para as Abas */
+/* Grid de Duas Colunas com mais espaçamento */
 .grid-2col {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 25px;
+    gap: 35px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 900px) {
     .grid-2col {
         grid-template-columns: 1fr;
     }
 }
 
-/* Formulário e Inputs */
+/* Formulário e Inputs em escala maior */
 label {
     display: block;
-    margin-top: 14px;
-    margin-bottom: 6px;
-    font-size: 13px;
+    margin-top: 16px;
+    margin-bottom: 8px;
+    font-size: 15px;
     font-weight: 600;
     color: #cbd5e1;
 }
@@ -132,19 +133,19 @@ label:first-child {
 
 input {
     width: 100%;
-    padding: 12px 14px;
+    padding: 14px 16px;
     border: 1px solid #334155;
-    border-radius: 8px;
+    border-radius: 10px;
     background: #0f172a;
     color: #fff;
-    font-size: 16px;
+    font-size: 18px;
     outline: none;
     transition: all 0.2s;
 }
 
 input:focus {
     border-color: #38bdf8;
-    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.2);
 }
 
 input::placeholder {
@@ -153,52 +154,61 @@ input::placeholder {
 
 .btn-calcular {
     width: 100%;
-    margin-top: 22px;
-    padding: 14px;
+    margin-top: 26px;
+    padding: 16px;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     background: #38bdf8;
     color: #0f172a;
-    font-size: 15px;
+    font-size: 17px;
     font-weight: 700;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background 0.2s, transform 0.1s;
 }
 
 .btn-calcular:hover {
     background: #7dd3fc;
+    transform: translateY(-1px);
 }
 
-/* Coluna Lateral Informativa */
+/* Coluna Lateral Informativa Ampliada */
 .painel-guia {
     background: #0f172a;
     border: 1px solid #334155;
-    border-radius: 12px;
-    padding: 20px;
+    border-radius: 14px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 18px;
+    height: 100%;
 }
 
 .painel-guia h4 {
     color: #38bdf8;
-    font-size: 15px;
+    font-size: 17px;
     border-bottom: 1px solid #334155;
-    padding-bottom: 8px;
+    padding-bottom: 10px;
 }
 
 .painel-guia p {
-    font-size: 13px;
+    font-size: 15px;
     color: #cbd5e1;
     line-height: 1.6;
 }
 
+/* Container de Imagem Maior e Clicável */
 .imagem-container {
     width: 100%;
-    border-radius: 8px;
+    border-radius: 10px;
     overflow: hidden;
     border: 1px solid #334155;
     background: #1e293b;
+    margin-top: auto;
+}
+
+.imagem-container a {
+    display: block;
+    text-decoration: none;
 }
 
 .imagem-container img {
@@ -206,35 +216,41 @@ input::placeholder {
     height: auto;
     display: block;
     border-bottom: 1px solid #334155;
+    transition: transform 0.2s ease;
+}
+
+.imagem-container:hover img {
+    transform: scale(1.02);
 }
 
 .imagem-legenda {
-    padding: 8px;
-    font-size: 11px;
-    color: #94a3b8;
+    padding: 10px;
+    font-size: 13px;
+    color: #38bdf8;
     background: #0f172a;
     text-align: center;
+    font-weight: 600;
 }
 
-/* Área de Resultado */
+/* Área de Resultado Expandida */
 .resultado {
     display: none;
-    margin-top: 20px;
-    padding: 18px;
-    border-radius: 10px;
+    margin-top: 24px;
+    padding: 22px;
+    border-radius: 12px;
     background: #0f172a;
     border: 1px solid #334155;
-    border-left: 4px solid #38bdf8;
+    border-left: 5px solid #38bdf8;
 }
 
 .resultado h3 {
     color: #38bdf8;
-    font-size: 15px;
-    margin-bottom: 12px;
+    font-size: 17px;
+    margin-bottom: 14px;
 }
 
 .linha {
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
 .linha:last-child {
@@ -242,7 +258,7 @@ input::placeholder {
 }
 
 .valor-destaque {
-    font-size: 18px;
+    font-size: 22px;
     font-weight: bold;
     color: #f8fafc;
 }
@@ -251,12 +267,12 @@ input::placeholder {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-top: 6px;
+    gap: 12px;
+    margin-top: 8px;
 }
 
 .indice {
-    font-size: 26px;
+    font-size: 32px;
     color: #38bdf8;
     font-weight: bold;
     letter-spacing: 0.5px;
@@ -265,13 +281,13 @@ input::placeholder {
 
 .btn-copiar {
     width: auto;
-    padding: 10px 16px;
+    padding: 12px 20px;
     background: #22c55e;
     color: #fff;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     font-weight: bold;
-    font-size: 14px;
+    font-size: 15px;
     cursor: pointer;
     transition: background 0.2s;
 }
@@ -282,28 +298,28 @@ input::placeholder {
 
 .msg-copiado {
     display: none;
-    margin-top: 10px;
+    margin-top: 12px;
     color: #4ade80;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 600;
 }
 
 .aviso {
-    margin-top: 15px;
-    padding: 12px;
+    margin-top: 18px;
+    padding: 14px;
     background: rgba(234, 179, 8, 0.1);
-    border-left: 3px solid #eab308;
-    border-radius: 6px;
+    border-left: 4px solid #eab308;
+    border-radius: 8px;
     color: #cbd5e1;
-    font-size: 12px;
-    line-height: 1.5;
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 .footer {
-    padding: 15px;
+    padding: 18px;
     text-align: center;
     color: #64748b;
-    font-size: 12px;
+    font-size: 13px;
     border-top: 1px solid #334155;
     background: #0f172a;
 }
@@ -356,11 +372,11 @@ input::placeholder {
                     <div class="resultado" id="res-xml">
                         <h3>Resultado da Apuração</h3>
                         <div class="linha">
-                            <span style="font-size: 13px; color: #94a3b8;">Base de ST sem Redução:</span><br>
+                            <span style="font-size: 14px; color: #94a3b8;">Base de ST sem Redução:</span><br>
                             <span class="valor-destaque" id="baseOriginal">R$ 0,00</span>
                         </div>
-                        <div class="linha" style="margin-top: 12px;">
-                            <span style="font-size: 13px; color: #94a3b8;">Índice de Redução Calculado:</span>
+                        <div class="linha" style="margin-top: 14px;">
+                            <span style="font-size: 14px; color: #94a3b8;">Índice de Redução Calculado:</span>
                             <div class="indice-box">
                                 <div class="indice" id="indice-xml">0,000000</div>
                                 <button class="btn-copiar" onclick="copiarIndice(fatorXML, 'msg-copiado-xml')">📋 Copiar</button>
@@ -378,12 +394,14 @@ input::placeholder {
                             Esta calculadora foi desenvolvida para encontrar o índice de redução na <b>tela comparativa do ADM</b>, onde podemos informar o valor total dos produtos, valor de IPI e outras despesas (se houver), IVA e a base de ST.
                         </p>
                         <p>
-                            Com essas informações, fazemos encontrar o índice de redução, onde pode ser adjusted diretamente no <b>NCM do produto</b>.
+                            Com essas informações, encontramos o índice de redução exato, onde pode ser ajustado diretamente no <b>NCM do produto</b>.
                         </p>
                         
                         <div class="imagem-container">
-                            <img src="https://img.lightshot.app/7eMYHemJTsqJIsGtMT0LuA.png" alt="Exemplo da Tela Comparativa ADM">
-                            <div class="imagem-legenda">Exemplo da tela comparativa no ADM</div>
+                            <a href="https://img.lightshot.app/7eMYHemJTsqJIsGtMT0LuA.png" target="_blank" title="Clique para expandir a imagem original em alta resolução">
+                                <img src="https://img.lightshot.app/7eMYHemJTsqJIsGtMT0LuA.png" alt="Exemplo da Tela Comparativa ADM">
+                                <div class="imagem-legenda">🔍 Clique na imagem para ampliar em nova aba</div>
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -405,7 +423,7 @@ input::placeholder {
                     <div class="resultado" id="res-perc">
                         <h3>Índice Gerado</h3>
                         <div class="linha">
-                            <span style="font-size: 13px; color: #94a3b8;">Índice para informar no sistema:</span>
+                            <span style="font-size: 14px; color: #94a3b8;">Índice para informar no sistema:</span>
                             <div class="indice-box">
                                 <div class="indice" id="indice-perc">0,00000</div>
                                 <button class="btn-copiar" onclick="copiarIndice(fatorPerc, 'msg-copiado-perc')">📋 Copiar</button>
@@ -430,8 +448,10 @@ input::placeholder {
                         </p>
                         
                         <div class="imagem-container">
-                            <img src="https://img.lightshot.app/axomp_gtRBSLSJ-aF0RhZQ.png" alt="Exemplo do Percentual de Redução no XML/ADM">
-                            <div class="imagem-legenda">Visualização do percentual no XML / ADM</div>
+                            <a href="https://img.lightshot.app/axomp_gtRBSLSJ-aF0RhZQ.png" target="_blank" title="Clique para expandir a imagem original em alta resolução">
+                                <img src="https://img.lightshot.app/axomp_gtRBSLSJ-aF0RhZQ.png" alt="Exemplo do Percentual de Redução no XML/ADM">
+                                <div class="imagem-legenda">🔍 Clique na imagem para ampliar em nova aba</div>
+                            </a>
                         </div>
                     </div>
                 </div>
