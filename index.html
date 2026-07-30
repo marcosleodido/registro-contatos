@@ -1,238 +1,475 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Registro de Contatos</title>
-  <style>
-    :root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#9aa4b2;--white:#e6eef6}
-    *{box-sizing:border-box;font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial}
-    body{margin:0;padding:20px;background:linear-gradient(180deg,#071023 0%, #071a2b 100%);color:var(--white)}
-    .container{max-width:980px;margin:0 auto}
-    h1{margin:0 0 12px;font-size:20px}
-    .form{background:rgba(255,255,255,0.03);padding:16px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
-    .row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-    label{display:block;font-size:13px;color:var(--muted);margin-bottom:6px}
-    input[type="text"],textarea,input[type="datetime-local"]{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:var(--white)}
-    textarea{min-height:88px;resize:vertical}
-    .actions{display:flex;gap:8px;align-items:center}
-    button{background:var(--accent);border:none;padding:10px 14px;border-radius:8px;color:#042027;font-weight:600;cursor:pointer}
-    button.ghost{background:transparent;color:var(--white);border:1px solid rgba(255,255,255,0.06)}
-    .list{margin-top:16px}
-    .list-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
-    .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-    .card{background:var(--card);padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)}
-    .meta{font-size:12px;color:var(--muted);margin-bottom:8px}
-    .card p{margin:6px 0;color:var(--white);font-size:14px}
-    .small{font-size:12px;color:var(--muted)}
-    .box-scroll{max-height:420px;overflow:auto;padding:6px}
-    .toast{position:fixed;right:18px;bottom:18px;background:#062a2f;color:#dff8fb;padding:10px 14px;border-radius:8px;box-shadow:0 6px 24px rgba(2,6,23,0.6);display:none}
-    .btn-delete{background:transparent;color:#ff8b8b;border:1px solid rgba(255,139,139,0.12);padding:6px 8px;border-radius:6px;cursor:pointer;margin-right:6px}
-    .btn-copy{background:transparent;color:#8bff9a;border:1px solid rgba(139,255,154,0.12);padding:6px 8px;border-radius:6px;cursor:pointer}
-    .controls{display:flex;gap:8px}
-    @media (max-width:600px){.row{flex-direction:column}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Central de Calculadoras - Índice de Redução de ICMS</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #0f172a;
+    color: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 620px;
+    background: #1e293b;
+    border-radius: 16px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    border: 1px solid #334155;
+    overflow: hidden;
+}
+
+/* Header */
+.header {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    padding: 25px 25px 15px 25px;
+    text-align: center;
+    border-bottom: 1px solid #334155;
+}
+
+.header h1 {
+    font-size: 22px;
+    color: #38bdf8;
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+.header p {
+    font-size: 13px;
+    color: #94a3b8;
+}
+
+/* Navegação por Abas */
+.tabs-nav {
+    display: flex;
+    background: #0f172a;
+    padding: 8px;
+    gap: 8px;
+    border-bottom: 1px solid #334155;
+}
+
+.tab-btn {
+    flex: 1;
+    padding: 12px 10px;
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.tab-btn:hover {
+    color: #f8fafc;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.tab-btn.active {
+    background: #38bdf8;
+    color: #0f172a;
+    box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
+}
+
+/* Conteúdo das Abas */
+.content {
+    padding: 25px;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+/* Formulário e Inputs */
+label {
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #cbd5e1;
+}
+
+label:first-child {
+    margin-top: 0;
+}
+
+input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #0f172a;
+    color: #fff;
+    font-size: 16px;
+    outline: none;
+    transition: all 0.2s;
+}
+
+input:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+input::placeholder {
+    color: #64748b;
+}
+
+.btn-calcular {
+    width: 100%;
+    margin-top: 22px;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #38bdf8;
+    color: #0f172a;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-calcular:hover {
+    background: #7dd3fc;
+}
+
+/* Área de Resultado */
+.resultado {
+    display: none;
+    margin-top: 25px;
+    padding: 18px;
+    border-radius: 10px;
+    background: #0f172a;
+    border: 1px solid #334155;
+    border-left: 4px solid #38bdf8;
+}
+
+.resultado h3 {
+    color: #38bdf8;
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.linha {
+    margin-bottom: 12px;
+}
+
+.linha:last-child {
+    margin-bottom: 0;
+}
+
+.valor-destaque {
+    font-size: 18px;
+    font-weight: bold;
+    color: #f8fafc;
+}
+
+.indice-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.indice {
+    font-size: 26px;
+    color: #38bdf8;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    flex: 1;
+}
+
+.btn-copiar {
+    width: auto;
+    padding: 10px 16px;
+    background: #22c55e;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-copiar:hover {
+    background: #16a34a;
+}
+
+.msg-copiado {
+    display: none;
+    margin-top: 10px;
+    color: #4ade80;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.aviso {
+    margin-top: 15px;
+    padding: 12px;
+    background: rgba(234, 179, 8, 0.1);
+    border-left: 3px solid #eab308;
+    border-radius: 6px;
+    color: #cbd5e1;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.footer {
+    padding: 15px;
+    text-align: center;
+    color: #64748b;
+    font-size: 12px;
+    border-top: 1px solid #334155;
+    background: #0f172a;
+}
+</style>
 </head>
 <body>
-  <div class="container">
-    <h1>Registro de Contatos</h1>
-    <div class="form" role="form" aria-label="Formulário de registro de contatos">
-      <div class="row">
-        <div style="flex:1;min-width:220px;">
-          <label for="datetime">Data/Hora do contato</label>
-          <input id="datetime" type="datetime-local" />
-        </div>
-        <div style="flex:1;min-width:220px;">
-          <label for="pessoa">Pessoa que entrou em contato</label>
-          <input id="pessoa" type="text" placeholder="Nome da pessoa" />
-        </div>
-      </div>
-      <div class="row">
-        <div style="flex:1;">
-          <label for="assunto">Assunto abordado</label>
-          <input id="assunto" type="text" placeholder="Resumo breve do assunto" />
-        </div>
-      </div>
-      <div class="row">
-        <div style="flex:1;">
-          <label for="solucao">Solução apresentada</label>
-          <textarea id="solucao" placeholder="Descreva a solução apresentada"></textarea>
-        </div>
-      </div>
-      <div class="row actions">
-        <div class="controls">
-          <button id="gravar">Gravar</button>
-          <button id="limpar" class="ghost">Limpar campos</button>
-          <button id="exportar" class="ghost">Exportar CSV</button>
-        </div>
-        <div style="margin-left:auto" class="small">Entradas salvas localmente no navegador (localStorage).</div>
-      </div>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Calculadora de Índice de Redução</h1>
+        <p>Ferramenta de conferência para documentos fiscais (ICMS e ICMS-ST)</p>
     </div>
 
-    <div class="list">
-      <div class="list-header">
-        <strong>Ocorrências Salvas</strong>
-        <div style="display:flex;gap:8px;align-items:center">
-          <button id="limparTudo" class="ghost">Limpar tudo</button>
-          <span class="small">Total: <span id="total">0</span></span>
-        </div>
-      </div>
-      <div class="box-scroll cards" id="cardsArea" role="list">
-        <!-- cards aparecem aqui -->
-      </div>
+    <!-- Navegação por Abas -->
+    <div class="tabs-nav">
+        <button class="tab-btn active" id="btn-tab-xml" onclick="alternarAba('xml')">
+            📄 Dados do XML (ICMS-ST)
+        </button>
+        <button class="tab-btn" id="btn-tab-percentual" onclick="alternarAba('percentual')">
+            % Por Percentual (%)
+        </button>
     </div>
-  </div>
 
-  <div class="toast" id="toast">Salvo!</div>
+    <div class="content">
 
-  <script>
-    function toLocalInputValue(d){
-      const pad = n=>String(n).padStart(2,'0');
-      const yyyy = d.getFullYear();
-      const MM = pad(d.getMonth()+1);
-      const dd = pad(d.getDate());
-      const hh = pad(d.getHours());
-      const mm = pad(d.getMinutes());
-      return `${yyyy}-${MM}-${dd}T${hh}:${mm}`;
+        <!-- ABA 1: CALCULADORA POR XML -->
+        <div class="tab-content active" id="tab-xml">
+            <label>Valor Total dos Produtos (R$)</label>
+            <input class="input-xml" id="produtos" type="text" inputmode="numeric" placeholder="0,00">
+
+            <label>Valor do IPI (R$)</label>
+            <input class="input-xml" id="ipi" type="text" inputmode="numeric" placeholder="0,00">
+
+            <label>Outras Despesas (R$)</label>
+            <input class="input-xml" id="outras" type="text" inputmode="numeric" placeholder="0,00">
+
+            <label>IVA (%) informado no XML</label>
+            <input class="input-xml" id="iva" type="text" inputmode="numeric" placeholder="0,00">
+
+            <label>Base de Cálculo do ICMS-ST (R$)</label>
+            <input class="input-xml" id="baseST" type="text" inputmode="numeric" placeholder="0,00">
+
+            <button class="btn-calcular" onclick="calcularXML()">Calcular Índice de Redução</button>
+
+            <div class="resultado" id="res-xml">
+                <h3>Resultado da Apuração</h3>
+                <div class="linha">
+                    <span style="font-size: 13px; color: #94a3b8;">Base de ST sem Redução:</span><br>
+                    <span class="valor-destaque" id="baseOriginal">R$ 0,00</span>
+                </div>
+                <div class="linha" style="margin-top: 12px;">
+                    <span style="font-size: 13px; color: #94a3b8;">Índice de Redução Calculado:</span>
+                    <div class="indice-box">
+                        <div class="indice" id="indice-xml">0,000000</div>
+                        <button class="btn-copiar" onclick="copiarIndice(fatorXML, 'msg-copiado-xml')">📋 Copiar</button>
+                    </div>
+                    <div class="msg-copiado" id="msg-copiado-xml">✅ Copiado (5 casas decimais com vírgula)!</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA 2: CALCULADORA POR PERCENTUAL -->
+        <div class="tab-content" id="tab-percentual">
+            <label>Percentual de Redução da Base (%)</label>
+            <input class="input-perc" id="perc-valor" type="text" inputmode="numeric" placeholder="Ex.: 54,87">
+
+            <button class="btn-calcular" onclick="calcularPercentual()">Calcular Índice</button>
+
+            <div class="resultado" id="res-perc">
+                <h3>Índice Gerado</h3>
+                <div class="linha">
+                    <span style="font-size: 13px; color: #94a3b8;">Índice para informar no sistema:</span>
+                    <div class="indice-box">
+                        <div class="indice" id="indice-perc">0,00000</div>
+                        <button class="btn-copiar" onclick="copiarIndice(fatorPerc, 'msg-copiado-perc')">📋 Copiar</button>
+                    </div>
+                    <div class="msg-copiado" id="msg-copiado-perc">✅ Copiado (5 casas decimais com vírgula)!</div>
+                </div>
+                <div class="aviso">
+                    <b>Dica:</b> Este índice corresponde ao fator decimal utilizado para aplicação do benefício fiscal no sistema.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Desenvolvido para conferência rápida de documentos fiscais eletrônicos.
+    </div>
+
+</div>
+
+<script>
+
+// Variáveis Globais de Fator
+let fatorXML = 0;
+let fatorPerc = 0;
+
+// Alternar entre as Abas
+function alternarAba(aba) {
+    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+    document.getElementById('btn-tab-' + aba).classList.add('active');
+    document.getElementById('tab-' + aba).classList.add('active');
+}
+
+// MÁSCARA AUTOMÁTICA DE VALORES NUMÉRICOS (MOEDA E PERCENTUAL COM 2 DECIMAIS)
+function aplicarMascara(event) {
+    let input = event.target;
+    let valor = input.value.replace(/\D/g, '');
+    
+    if (valor === '') {
+        input.value = '';
+        return;
     }
+    
+    valor = (parseInt(valor, 10) / 100).toFixed(2);
+    valor = valor.replace('.', ',');
+    valor = valor.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    
+    input.value = valor;
+}
 
-    const key = 'registros_contato_v2';
+// CONVERSOR DE MÁSCARA "1.234,56" PARA FLOAT "1234.56"
+function desformatarMascara(valor) {
+    if (!valor) return 0;
+    let numeroStr = valor.replace(/\./g, '').replace(',', '.');
+    return parseFloat(numeroStr) || 0;
+}
 
-    const el = id => document.getElementById(id);
-    const datetime = el('datetime');
-    const pessoa = el('pessoa');
-    const assunto = el('assunto');
-    const solucao = el('solucao');
-    const gravar = el('gravar');
-    const limpar = el('limpar');
-    const cardsArea = el('cardsArea');
-    const total = el('total');
-    const toast = el('toast');
-    const limparTudo = el('limparTudo');
-    const exportar = el('exportar');
-
-    function showToast(msg='Salvo!'){
-      toast.textContent = msg; toast.style.display='block';
-      setTimeout(()=>toast.style.display='none',1400);
-    }
-
-    function carregar(){
-      const now = new Date();
-      datetime.value = toLocalInputValue(now);
-      const raw = localStorage.getItem(key);
-      let arr = raw ? JSON.parse(raw) : [];
-      return arr;
-    }
-
-    function salvarArray(arr){
-      localStorage.setItem(key, JSON.stringify(arr));
-    }
-
-    function render(){
-      const arr = carregar();
-      cardsArea.innerHTML = '';
-      arr.slice().sort((a,b)=> new Date(b.datetime) - new Date(a.datetime)).forEach((r, idx)=>{
-        const card = document.createElement('div'); card.className='card';
-        card.setAttribute('role','listitem');
-        const meta = document.createElement('div'); meta.className='meta';
-        meta.textContent = new Date(r.datetime).toLocaleString();
-        const nome = document.createElement('p'); nome.innerHTML = `<strong>Pessoa:</strong> ${escapeHtml(r.pessoa)}`;
-        const asunto = document.createElement('p'); asunto.innerHTML = `<strong>Assunto:</strong> ${escapeHtml(r.assunto)}`;
-        const sol = document.createElement('p'); sol.innerHTML = `<strong>Solução:</strong> ${escapeHtml(r.solucao)}`;
-
-        // Botões
-        const btnExcluir = document.createElement('button'); btnExcluir.className='btn-delete'; btnExcluir.textContent='Excluir';
-        btnExcluir.addEventListener('click', ()=>{
-          if(confirm('Excluir essa entrada?')){
-            const newArr = arr.filter((_,i)=> i!== idx);
-            salvarArray(newArr);
-            render();
-            showToast('Entrada excluída');
-          }
-        });
-
-        const btnCopiar = document.createElement('button'); btnCopiar.className='btn-copy'; btnCopiar.textContent='Copiar';
-        btnCopiar.addEventListener('click', ()=>{
-          const texto = `Data/Hora: ${new Date(r.datetime).toLocaleString()}\nPessoa: ${r.pessoa}\nAssunto: ${r.assunto}\nSolução: ${r.solucao}`;
-          navigator.clipboard.writeText(texto).then(()=>{ showToast('Copiado para área de transferência'); });
-        });
-
-        // Checkbox "Lançado"
-        const launched = document.createElement('input'); launched.type='checkbox';
-        launched.checked = r.lancado || false; launched.id = `lancado_${idx}`;
-        const labelLaunched = document.createElement('label'); labelLaunched.textContent='Lançado';
-        labelLaunched.setAttribute('for', `lancado_${idx}`);
-        launched.addEventListener('change', ()=>{
-          arr[idx].lancado = launched.checked;
-          salvarArray(arr);
-        });
-
-        const foot = document.createElement('div'); 
-        foot.style.marginTop='8px'; foot.style.display='flex'; foot.style.alignItems='center'; foot.style.gap='8px';
-        foot.appendChild(btnExcluir);
-        foot.appendChild(btnCopiar);
-        foot.appendChild(launched);
-        foot.appendChild(labelLaunched);
-
-        card.appendChild(meta); card.appendChild(nome); card.appendChild(asunto); card.appendChild(sol);
-        card.appendChild(foot);
-        cardsArea.appendChild(card);
-      });
-      total.textContent = arr.length;
-    }
-
-    function escapeHtml(str){
-      if(!str) return '';
-      return String(str)
-        .replace(/&/g,'&amp;')
-        .replace(/</g,'&lt;')
-        .replace(/>/g,'&gt;')
-        .replace(/\"/g,'&quot;')
-        .replace(/'/g,'&#039;');
-    }
-
-    gravar.addEventListener('click', ()=>{
-      const d = datetime.value;
-      const p = pessoa.value.trim();
-      const a = assunto.value.trim();
-      const s = solucao.value.trim();
-      if(!d || !p){
-        alert('Pelo menos Data/Hora e Pessoa são necessários.'); return;
-      }
-      const arr = carregar();
-      arr.push({datetime:d,pessoa:p,assunto:a,solucao:s,lancado:false});
-      salvarArray(arr);
-      render();
-      showToast('Gravado com sucesso');
-      pessoa.value=''; assunto.value=''; solucao.value='';
-      datetime.value = toLocalInputValue(new Date());
+// CONFIGURAÇÃO DOS INPUTS DA ABA 1 (XML)
+const inputsXML = document.querySelectorAll(".input-xml");
+inputsXML.forEach((input, index) => {
+    input.addEventListener("input", aplicarMascara);
+    input.addEventListener("focus", function() { setTimeout(() => input.select(), 0); });
+    
+    input.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            if (index < inputsXML.length - 1) {
+                inputsXML[index + 1].focus();
+            } else {
+                calcularXML();
+            }
+        }
     });
+});
 
-    limpar.addEventListener('click', ()=>{
-      if(confirm('Limpar os campos do formulário?')){
-        pessoa.value='';assunto.value='';solucao.value='';
-      }
+// CONFIGURAÇÃO DOS INPUTS DA ABA 2 (PERCENTUAL)
+const inputsPerc = document.querySelectorAll(".input-perc");
+inputsPerc.forEach((input) => {
+    input.addEventListener("input", aplicarMascara);
+    input.addEventListener("focus", function() { setTimeout(() => input.select(), 0); });
+    
+    input.addEventListener("keydown", function(event) {
+        if (event.key === "Enter") {
+            event.preventDefault();
+            calcularPercentual();
+        }
     });
+});
 
-    limparTudo.addEventListener('click', ()=>{
-      if(confirm('Excluir todas as entradas salvas localmente?')){
-        localStorage.removeItem(key); render(); showToast('Todas as entradas removidas');
-      }
-    });
+// FORMATADORES DE EXIBIÇÃO EM TELA
+function moeda(valor){
+    return Number(valor).toLocaleString('pt-BR',{ style:'currency', currency:'BRL' });
+}
 
-    exportar.addEventListener('click', ()=>{
-      const arr = carregar();
-      if(!arr.length){ alert('Sem entradas para exportar.'); return; }
-      const header = ['DataHora','Pessoa','Assunto','Solucao','Lançado'];
-      const csv = [header.join(';')].concat(arr.map(r=>[
-        `\"${r.datetime}\"`, `\"${r.pessoa.replace(/\"/g,'\"\"')}\"`, `\"${r.assunto.replace(/\"/g,'\"\"')}\"`, `\"${r.solucao.replace(/\"/g,'\"\"')}\"`, `\"${r.lancado ? 'Sim' : 'Não'}\"`
-      ].join(';'))).join('\n');
-      const blob = new Blob([csv],{type:'text/csv;charset=utf-8;'});
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a'); a.href = url; a.download = 'registros_contatos.csv'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
-    });
+function indiceExibicao(valor){
+    return Number(valor).toLocaleString('pt-BR',{ minimumFractionDigits:6, maximumFractionDigits:6 });
+}
 
-    render();
-  </script>
+// CÁLCULO ABA 1 (XML)
+function calcularXML(){
+    let produtos = desformatarMascara(document.getElementById("produtos").value);
+    let ipi = desformatarMascara(document.getElementById("ipi").value);
+    let outras = desformatarMascara(document.getElementById("outras").value);
+    let iva = desformatarMascara(document.getElementById("iva").value) / 100;
+    let baseST = desformatarMascara(document.getElementById("baseST").value);
+
+    let baseOriginalCalc = (produtos + ipi + outras) * (1 + iva);
+
+    fatorXML = (baseOriginalCalc === 0) ? 0 : baseST / baseOriginalCalc;
+
+    document.getElementById("res-xml").style.display = "block";
+    document.getElementById("baseOriginal").innerHTML = moeda(baseOriginalCalc);
+    document.getElementById("indice-xml").innerHTML = indiceExibicao(fatorXML);
+    document.getElementById("msg-copiado-xml").style.display = "none";
+}
+
+// CÁLCULO ABA 2 (PERCENTUAL)
+function calcularPercentual(){
+    let perc = desformatarMascara(document.getElementById("perc-valor").value);
+
+    if (perc < 0 || perc > 100) {
+        alert("Informe um percentual válido entre 0 e 100.");
+        return;
+    }
+
+    fatorPerc = (100 - perc) / 100;
+
+    document.getElementById("res-perc").style.display = "block";
+    document.getElementById("indice-perc").innerHTML = indiceExibicao(fatorPerc);
+    document.getElementById("msg-copiado-perc").style.display = "none";
+}
+
+// FUNÇÃO ÚNICA DE CÓPIA (EXTRAI EXATAMENTE 5 CASAS DECIMAIS SEM ARREDONDAR)
+function copiarIndice(fatorValor, idMensagem){
+    let strFator = fatorValor.toFixed(10);
+    let partes = strFator.split('.');
+    
+    // Pega o número inteiro e extrai os 5 primeiros caracteres após o ponto sem arredondamento
+    let valorCopiado = partes[0] + ',' + partes[1].substring(0, 5);
+    
+    navigator.clipboard.writeText(valorCopiado);
+
+    let aviso = document.getElementById(idMensagem);
+    aviso.style.display = "block";
+
+    setTimeout(function(){
+        aviso.style.display = "none";
+    }, 2500);
+}
+
+</script>
+
 </body>
 </html>
